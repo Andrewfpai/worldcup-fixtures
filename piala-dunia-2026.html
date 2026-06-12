@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA Piala Dunia 2026 – Jadwal Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1525;
+    --card: #131929;
+    --card2: #1a2235;
+    --gold: #c9a84c;
+    --gold2: #e8c96d;
+    --red: #e03535;
+    --blue: #1e5cff;
+    --teal: #00c2a8;
+    --text: #e8eaf0;
+    --muted: #7a8499;
+    --border: rgba(255,255,255,0.07);
+    --group-a: #ff6b35; --group-b: #4ecdc4; --group-c: #45b7d1;
+    --group-d: #96ceb4; --group-e: #feca57; --group-f: #ff9ff3;
+    --group-g: #54a0ff; --group-h: #5f27cd; --group-i: #00d2d3;
+    --group-j: #ff9f43; --group-k: #10ac84; --group-l: #ee5a24;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #050810 0%, #0d1730 40%, #0a1a2e 70%, #050810 100%);
+    padding: 60px 20px 80px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 50%, rgba(30,92,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 40%, rgba(201,168,76,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 8%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 22%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 10%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 18%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 20% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 45% 5%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 65% 30%, rgba(255,255,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50px;
+    padding: 6px 18px;
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold2);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero-badge::before { content: '⚽'; font-size: 13px; }
+  .hero-title {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(52px, 10vw, 110px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--gold2) 50%, #fff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    position: relative;
+  }
+  .hero-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(16px, 3vw, 24px);
+    font-weight: 400; letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .hero-hosts {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin-bottom: 40px; position: relative;
+  }
+  .host-flag { font-size: 28px; }
+  .host-sep { color: var(--muted); font-size: 12px; }
+  .host-name {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .hero-dates {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 24px;
+    font-size: 13px; color: var(--muted);
+    position: relative;
+  }
+  .hero-dates strong { color: var(--text); }
+
+  /* ─── CONTAINER ─────────────────────────────────────── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+  /* ─── SEARCH ─────────────────────────────────────────── */
+  .search-section {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px;
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .search-wrap {
+    max-width: 1000px; margin: 0 auto;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .search-box {
+    position: relative; flex: 1; min-width: 240px;
+  }
+  .search-box::before {
+    content: '🔍';
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    font-size: 14px; pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px 12px 40px;
+    color: var(--text); font-size: 14px; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box input:focus { border-color: var(--gold); }
+
+  .filter-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .filter-tab {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+  }
+  .filter-tab:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-tab.active { background: var(--gold); border-color: var(--gold); color: #000; }
+
+  .result-count {
+    font-size: 12px; color: var(--muted); width: 100%;
+    padding-top: 4px;
+  }
+  .result-count span { color: var(--gold2); font-weight: 600; }
+
+  /* ─── GROUPS SECTION ─────────────────────────────────── */
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 16px; padding-top: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  .groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .group-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .group-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .group-header {
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .group-letter {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px; line-height: 1;
+    color: #fff;
+    min-width: 24px;
+  }
+  .group-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    line-height: 1.3;
+  }
+  .group-teams {
+    padding: 0 14px 12px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .group-team {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--text);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .group-team:last-child { border-bottom: none; }
+  .team-flag { font-size: 16px; line-height: 1; }
+
+  /* ─── STAGE BLOCK ────────────────────────────────────── */
+  .stage-section { margin-bottom: 48px; }
+  .stage-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: #fff;
+    background: var(--gold);
+    display: inline-block; padding: 4px 12px;
+    border-radius: 4px; margin-bottom: 20px;
+  }
+  .stage-label.knockout { background: var(--red); }
+  .stage-label.final-label { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+
+  /* ─── DATE GROUP ──────────────────────────────────────── */
+  .date-group { margin-bottom: 24px; }
+  .date-header {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    color: var(--muted);
+    padding: 8px 0; margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .date-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ─── MATCH CARD ─────────────────────────────────────── */
+  .match-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .match-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .match-card:hover {
+    background: var(--card2);
+    border-color: rgba(255,255,255,0.12);
+    transform: translateX(2px);
+  }
+
+  .team-side {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .team-side.right { flex-direction: row-reverse; text-align: right; }
+  .team-emoji { font-size: 22px; flex-shrink: 0; }
+  .team-name {
+    font-size: 14px; font-weight: 600;
+    line-height: 1.3; color: var(--text);
+  }
+
+  .match-center { text-align: center; flex-shrink: 0; }
+  .match-vs {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--muted); display: block; margin-bottom: 2px;
+  }
+  .match-time {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--gold2);
+  }
+  .match-group-badge {
+    display: inline-block;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px; border-radius: 4px;
+    color: #000; margin-top: 4px;
+  }
+
+  .match-meta {
+    font-size: 10px; color: var(--muted);
+    margin-top: 2px; display: block;
+  }
+
+  /* ─── KNOCKOUT BRACKET ───────────────────────────────── */
+  .ko-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s;
+  }
+  .ko-card:hover { background: var(--card2); border-color: rgba(255,255,255,0.12); }
+  .ko-team {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+    font-style: italic;
+  }
+  .ko-team.right { flex-direction: row-reverse; }
+  .ko-center { text-align: center; }
+
+  /* ─── NO RESULT ───────────────────────────────────────── */
+  .no-result {
+    text-align: center; padding: 60px 20px;
+    color: var(--muted); display: none;
+  }
+  .no-result .emoji { font-size: 48px; margin-bottom: 12px; display: block; }
+
+  /* ─── FOOTER ──────────────────────────────────────────── */
+  footer {
+    text-align: center; padding: 32px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── SCROLLBAR ───────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--card2); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 60px; }
+    .match-card { grid-template-columns: 1fr; gap: 8px; }
+    .match-card .team-side.right { flex-direction: row; text-align: left; }
+    .match-center { display: flex; gap: 12px; align-items: center; justify-content: flex-start; }
+    .groups-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──── HERO ──── -->
+<div class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-badge">FIFA Piala Dunia Resmi</div>
+  <div class="hero-title">PIALA DUNIA<br>2026</div>
+  <div class="hero-subtitle">Jadwal Lengkap Pertandingan</div>
+  <div class="hero-hosts">
+    <span class="host-flag">🇲🇽</span><span class="host-name">Meksiko</span>
+    <span class="host-sep">·</span>
+    <span class="host-flag">🇺🇸</span><span class="host-name">Amerika Serikat</span>
+    <span class="host-sep">·</span>
+    <span class="host-flag">🇨🇦</span><span class="host-name">Kanada</span>
+  </div>
+  <div class="hero-dates">
+    <strong>11 Juni 2026</strong>
+    <span>–</span>
+    <strong>19 Juli 2026</strong>
+    <span>&nbsp;·&nbsp; 48 Tim &nbsp;·&nbsp; 104 Pertandingan</span>
+  </div>
+</div>
+
+<!-- ──── SEARCH ──── -->
+<div class="search-section">
+  <div class="search-wrap">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cari tim negara… (contoh: Indonesia, Brasil, Inggris)" oninput="filterMatches()">
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="setFilter('all', this)">Semua</button>
+      <button class="filter-tab" onclick="setFilter('group', this)">Fase Grup</button>
+      <button class="filter-tab" onclick="setFilter('knockout', this)">Babak Gugur</button>
+    </div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+</div>
+
+<!-- ──── MAIN CONTENT ──── -->
+<div class="container" style="padding-top: 40px;">
+
+  <!-- GROUPS -->
+  <div id="groupsSection">
+    <div class="section-title">Pembagian Grup – 12 Grup · 48 Tim</div>
+    <div class="groups-grid" id="groupsGrid"></div>
+  </div>
+
+  <!-- FIXTURES -->
+  <div id="fixturesSection"></div>
+
+  <div class="no-result" id="noResult">
+    <span class="emoji">🔍</span>
+    <p>Tim tidak ditemukan. Coba nama lain.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>⚽ <span>FIFA Piala Dunia 2026™</span> · Semua waktu dalam WIB (UTC+7) · Jadwal dapat berubah</p>
+  <p style="margin-top:6px">Dibuat dengan ❤️ untuk Ibu</p>
+</footer>
+
+<script>
+const GROUPS = {
+  A: { teams: [{name:'Meksiko', flag:'🇲🇽'}, {name:'Korea Selatan', flag:'🇰🇷'}, {name:'Afrika Selatan', flag:'🇿🇦'}, {name:'Ceko', flag:'🇨🇿'}] },
+  B: { teams: [{name:'Kanada', flag:'🇨🇦'}, {name:'Swiss', flag:'🇨🇭'}, {name:'Qatar', flag:'🇶🇦'}, {name:'Bosnia Herzegovina', flag:'🇧🇦'}] },
+  C: { teams: [{name:'Brasil', flag:'🇧🇷'}, {name:'Maroko', flag:'🇲🇦'}, {name:'Skotlandia', flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'}, {name:'Haiti', flag:'🇭🇹'}] },
+  D: { teams: [{name:'Amerika Serikat', flag:'🇺🇸'}, {name:'Australia', flag:'🇦🇺'}, {name:'Paraguay', flag:'🇵🇾'}, {name:'Turki', flag:'🇹🇷'}] },
+  E: { teams: [{name:'Jerman', flag:'🇩🇪'}, {name:'Ekuador', flag:'🇪🇨'}, {name:'Pantai Gading', flag:'🇨🇮'}, {name:'Curaçao', flag:'🇨🇼'}] },
+  F: { teams: [{name:'Belanda', flag:'🇳🇱'}, {name:'Jepang', flag:'🇯🇵'}, {name:'Tunisia', flag:'🇹🇳'}, {name:'Swedia', flag:'🇸🇪'}] },
+  G: { teams: [{name:'Belgia', flag:'🇧🇪'}, {name:'Iran', flag:'🇮🇷'}, {name:'Mesir', flag:'🇪🇬'}, {name:'Selandia Baru', flag:'🇳🇿'}] },
+  H: { teams: [{name:'Spanyol', flag:'🇪🇸'}, {name:'Uruguay', flag:'🇺🇾'}, {name:'Arab Saudi', flag:'🇸🇦'}, {name:'Tanjung Verde', flag:'🇨🇻'}] },
+  I: { teams: [{name:'Prancis', flag:'🇫🇷'}, {name:'Senegal', flag:'🇸🇳'}, {name:'Norwegia', flag:'🇳🇴'}, {name:'Irak', flag:'🇮🇶'}] },
+  J: { teams: [{name:'Argentina', flag:'🇦🇷'}, {name:'Austria', flag:'🇦🇹'}, {name:'Aljazair', flag:'🇩🇿'}, {name:'Yordania', flag:'🇯🇴'}] },
+  K: { teams: [{name:'Portugal', flag:'🇵🇹'}, {name:'Kolombia', flag:'🇨🇴'}, {name:'Uzbekistan', flag:'🇺🇿'}, {name:'Kongo DR', flag:'🇨🇩'}] },
+  L: { teams: [{name:'Inggris', flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'}, {name:'Kroasia', flag:'🇭🇷'}, {name:'Panama', flag:'🇵🇦'}, {name:'Ghana', flag:'🇬🇭'}] },
+};
+
+const GROUP_COLORS = {
+  A:'#ff6b35',B:'#4ecdc4',C:'#45b7d1',D:'#96ceb4',
+  E:'#feca57',F:'#ff9ff3',G:'#54a0ff',H:'#9b59b6',
+  I:'#00d2d3',J:'#ff9f43',K:'#10ac84',L:'#ee5a24'
+};
+
+// Lookup: Indonesian team name → emoji flag
+const FLAG = {
+  'Meksiko':'🇲🇽','Korea Selatan':'🇰🇷','Afrika Selatan':'🇿🇦','Ceko':'🇨🇿',
+  'Kanada':'🇨🇦','Swiss':'🇨🇭','Qatar':'🇶🇦','Bosnia Herzegovina':'🇧🇦',
+  'Brasil':'🇧🇷','Maroko':'🇲🇦','Skotlandia':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Haiti':'🇭🇹',
+  'Amerika Serikat':'🇺🇸','Australia':'🇦🇺','Paraguay':'🇵🇾','Turki':'🇹🇷',
+  'Jerman':'🇩🇪','Ekuador':'🇪🇨','Pantai Gading':'🇨🇮','Curaçao':'🇨🇼',
+  'Belanda':'🇳🇱','Jepang':'🇯🇵','Tunisia':'🇹🇳','Swedia':'🇸🇪',
+  'Belgia':'🇧🇪','Iran':'🇮🇷','Mesir':'🇪🇬','Selandia Baru':'🇳🇿',
+  'Spanyol':'🇪🇸','Uruguay':'🇺🇾','Arab Saudi':'🇸🇦','Tanjung Verde':'🇨🇻',
+  'Prancis':'🇫🇷','Senegal':'🇸🇳','Norwegia':'🇳🇴','Irak':'🇮🇶',
+  'Argentina':'🇦🇷','Austria':'🇦🇹','Aljazair':'🇩🇿','Yordania':'🇯🇴',
+  'Portugal':'🇵🇹','Kolombia':'🇨🇴','Uzbekistan':'🇺🇿','Kongo DR':'🇨🇩',
+  'Inggris':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Kroasia':'🇭🇷','Panama':'🇵🇦','Ghana':'🇬🇭',
+};
+
+// All fixtures. Times already in WIB (Bangladesh time +1hr)
+// Format: { date, team1, team2, group, venue, time, stage }
+const FIXTURES = [
+  // ── GRUP ── June 12
+  {date:'Kamis, 12 Jun',team1:'Meksiko',team2:'Afrika Selatan',group:'A',venue:'Mexico City',time:'02.00 WIB',stage:'group'},
+  {date:'Kamis, 12 Jun',team1:'Korea Selatan',team2:'Ceko',group:'A',venue:'Guadalajara',time:'09.00 WIB',stage:'group'},
+  // June 13
+  {date:'Jumat, 13 Jun',team1:'Kanada',team2:'Bosnia Herzegovina',group:'B',venue:'Toronto',time:'02.00 WIB',stage:'group'},
+  {date:'Jumat, 13 Jun',team1:'Amerika Serikat',team2:'Paraguay',group:'D',venue:'Los Angeles',time:'08.00 WIB',stage:'group'},
+  // June 14
+  {date:'Sabtu, 14 Jun',team1:'Qatar',team2:'Swiss',group:'B',venue:'San Francisco',time:'02.00 WIB',stage:'group'},
+  {date:'Sabtu, 14 Jun',team1:'Brasil',team2:'Maroko',group:'C',venue:'New Jersey',time:'05.00 WIB',stage:'group'},
+  {date:'Sabtu, 14 Jun',team1:'Haiti',team2:'Skotlandia',group:'C',venue:'Boston',time:'08.00 WIB',stage:'group'},
+  {date:'Sabtu, 14 Jun',team1:'Australia',team2:'Turki',group:'D',venue:'Vancouver',time:'11.00 WIB',stage:'group'},
+  {date:'Sabtu, 14 Jun',team1:'Jerman',team2:'Curaçao',group:'E',venue:'Houston',time:'00.00 WIB',stage:'group'},
+  // June 15
+  {date:'Minggu, 15 Jun',team1:'Belanda',team2:'Jepang',group:'F',venue:'Dallas',time:'03.00 WIB',stage:'group'},
+  {date:'Minggu, 15 Jun',team1:'Pantai Gading',team2:'Ekuador',group:'E',venue:'Philadelphia',time:'06.00 WIB',stage:'group'},
+  {date:'Minggu, 15 Jun',team1:'Swedia',team2:'Tunisia',group:'F',venue:'Monterrey',time:'09.00 WIB',stage:'group'},
+  {date:'Minggu, 15 Jun',team1:'Spanyol',team2:'Tanjung Verde',group:'H',venue:'Atlanta',time:'23.00 WIB',stage:'group'},
+  // June 16
+  {date:'Senin, 16 Jun',team1:'Belgia',team2:'Mesir',group:'G',venue:'Seattle',time:'02.00 WIB',stage:'group'},
+  {date:'Senin, 16 Jun',team1:'Arab Saudi',team2:'Uruguay',group:'H',venue:'Miami',time:'05.00 WIB',stage:'group'},
+  {date:'Senin, 16 Jun',team1:'Iran',team2:'Selandia Baru',group:'G',venue:'Los Angeles',time:'08.00 WIB',stage:'group'},
+  // June 17
+  {date:'Selasa, 17 Jun',team1:'Prancis',team2:'Senegal',group:'I',venue:'New Jersey',time:'02.00 WIB',stage:'group'},
+  {date:'Selasa, 17 Jun',team1:'Irak',team2:'Norwegia',group:'I',venue:'Boston',time:'05.00 WIB',stage:'group'},
+  {date:'Selasa, 17 Jun',team1:'Argentina',team2:'Aljazair',group:'J',venue:'Kansas City',time:'08.00 WIB',stage:'group'},
+  {date:'Selasa, 17 Jun',team1:'Austria',team2:'Yordania',group:'J',venue:'San Francisco',time:'11.00 WIB',stage:'group'},
+  {date:'Selasa, 17 Jun',team1:'Portugal',team2:'Kongo DR',group:'K',venue:'Houston',time:'00.00 WIB',stage:'group'},
+  // June 18
+  {date:'Rabu, 18 Jun',team1:'Inggris',team2:'Kroasia',group:'L',venue:'Dallas',time:'03.00 WIB',stage:'group'},
+  {date:'Rabu, 18 Jun',team1:'Ghana',team2:'Panama',group:'L',venue:'Toronto',time:'06.00 WIB',stage:'group'},
+  {date:'Rabu, 18 Jun',team1:'Uzbekistan',team2:'Kolombia',group:'K',venue:'Mexico City',time:'09.00 WIB',stage:'group'},
+  {date:'Rabu, 18 Jun',team1:'Ceko',team2:'Afrika Selatan',group:'A',venue:'Atlanta',time:'23.00 WIB',stage:'group'},
+  // June 19
+  {date:'Kamis, 19 Jun',team1:'Swiss',team2:'Bosnia Herzegovina',group:'B',venue:'Los Angeles',time:'02.00 WIB',stage:'group'},
+  {date:'Kamis, 19 Jun',team1:'Kanada',team2:'Qatar',group:'B',venue:'Vancouver',time:'05.00 WIB',stage:'group'},
+  {date:'Kamis, 19 Jun',team1:'Meksiko',team2:'Korea Selatan',group:'A',venue:'Guadalajara',time:'08.00 WIB',stage:'group'},
+  // June 20
+  {date:'Jumat, 20 Jun',team1:'Amerika Serikat',team2:'Australia',group:'D',venue:'Seattle',time:'02.00 WIB',stage:'group'},
+  {date:'Jumat, 20 Jun',team1:'Skotlandia',team2:'Maroko',group:'C',venue:'Boston',time:'05.00 WIB',stage:'group'},
+  {date:'Jumat, 20 Jun',team1:'Brasil',team2:'Haiti',group:'C',venue:'Philadelphia',time:'07.30 WIB',stage:'group'},
+  {date:'Jumat, 20 Jun',team1:'Turki',team2:'Paraguay',group:'D',venue:'San Francisco',time:'10.00 WIB',stage:'group'},
+  {date:'Jumat, 20 Jun',team1:'Belanda',team2:'Swedia',group:'F',venue:'Houston',time:'00.00 WIB',stage:'group'},
+  // June 21
+  {date:'Sabtu, 21 Jun',team1:'Jerman',team2:'Pantai Gading',group:'E',venue:'Toronto',time:'03.00 WIB',stage:'group'},
+  {date:'Sabtu, 21 Jun',team1:'Ekuador',team2:'Curaçao',group:'E',venue:'Kansas City',time:'07.00 WIB',stage:'group'},
+  {date:'Sabtu, 21 Jun',team1:'Tunisia',team2:'Jepang',group:'F',venue:'Monterrey',time:'11.00 WIB',stage:'group'},
+  {date:'Sabtu, 21 Jun',team1:'Spanyol',team2:'Arab Saudi',group:'H',venue:'Atlanta',time:'23.00 WIB',stage:'group'},
+  // June 22
+  {date:'Minggu, 22 Jun',team1:'Belgia',team2:'Iran',group:'G',venue:'Los Angeles',time:'02.00 WIB',stage:'group'},
+  {date:'Minggu, 22 Jun',team1:'Uruguay',team2:'Tanjung Verde',group:'H',venue:'Miami',time:'05.00 WIB',stage:'group'},
+  {date:'Minggu, 22 Jun',team1:'Selandia Baru',team2:'Mesir',group:'G',venue:'Vancouver',time:'08.00 WIB',stage:'group'},
+  {date:'Minggu, 22 Jun',team1:'Argentina',team2:'Austria',group:'J',venue:'Dallas',time:'00.00 WIB',stage:'group'},
+  // June 23
+  {date:'Senin, 23 Jun',team1:'Prancis',team2:'Irak',group:'I',venue:'Philadelphia',time:'04.00 WIB',stage:'group'},
+  {date:'Senin, 23 Jun',team1:'Norwegia',team2:'Senegal',group:'I',venue:'New Jersey',time:'07.00 WIB',stage:'group'},
+  {date:'Senin, 23 Jun',team1:'Yordania',team2:'Aljazair',group:'J',venue:'San Francisco',time:'10.00 WIB',stage:'group'},
+  {date:'Senin, 23 Jun',team1:'Portugal',team2:'Uzbekistan',group:'K',venue:'Houston',time:'00.00 WIB',stage:'group'},
+  // June 24
+  {date:'Selasa, 24 Jun',team1:'Inggris',team2:'Ghana',group:'L',venue:'Boston',time:'03.00 WIB',stage:'group'},
+  {date:'Selasa, 24 Jun',team1:'Panama',team2:'Kroasia',group:'L',venue:'Toronto',time:'06.00 WIB',stage:'group'},
+  {date:'Selasa, 24 Jun',team1:'Kolombia',team2:'Kongo DR',group:'K',venue:'Guadalajara',time:'09.00 WIB',stage:'group'},
+  // June 25
+  {date:'Rabu, 25 Jun',team1:'Swiss',team2:'Kanada',group:'B',venue:'Vancouver',time:'02.00 WIB',stage:'group'},
+  {date:'Rabu, 25 Jun',team1:'Bosnia Herzegovina',team2:'Qatar',group:'B',venue:'Seattle',time:'02.00 WIB',stage:'group'},
+  {date:'Rabu, 25 Jun',team1:'Maroko',team2:'Haiti',group:'C',venue:'Atlanta',time:'05.00 WIB',stage:'group'},
+  {date:'Rabu, 25 Jun',team1:'Skotlandia',team2:'Brasil',group:'C',venue:'Miami',time:'05.00 WIB',stage:'group'},
+  {date:'Rabu, 25 Jun',team1:'Afrika Selatan',team2:'Korea Selatan',group:'A',venue:'Monterrey',time:'08.00 WIB',stage:'group'},
+  {date:'Rabu, 25 Jun',team1:'Ceko',team2:'Meksiko',group:'A',venue:'Mexico City',time:'08.00 WIB',stage:'group'},
+  // June 26
+  {date:'Kamis, 26 Jun',team1:'Curaçao',team2:'Pantai Gading',group:'E',venue:'Philadelphia',time:'03.00 WIB',stage:'group'},
+  {date:'Kamis, 26 Jun',team1:'Ekuador',team2:'Jerman',group:'E',venue:'New Jersey',time:'03.00 WIB',stage:'group'},
+  {date:'Kamis, 26 Jun',team1:'Tunisia',team2:'Belanda',group:'F',venue:'Kansas City',time:'06.00 WIB',stage:'group'},
+  {date:'Kamis, 26 Jun',team1:'Jepang',team2:'Swedia',group:'F',venue:'Dallas',time:'06.00 WIB',stage:'group'},
+  {date:'Kamis, 26 Jun',team1:'Turki',team2:'Amerika Serikat',group:'D',venue:'Los Angeles',time:'09.00 WIB',stage:'group'},
+  {date:'Kamis, 26 Jun',team1:'Paraguay',team2:'Australia',group:'D',venue:'San Francisco',time:'09.00 WIB',stage:'group'},
+  // June 27
+  {date:'Jumat, 27 Jun',team1:'Norwegia',team2:'Prancis',group:'I',venue:'Boston',time:'02.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Senegal',team2:'Irak',group:'I',venue:'Toronto',time:'02.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Tanjung Verde',team2:'Arab Saudi',group:'H',venue:'Houston',time:'07.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Uruguay',team2:'Spanyol',group:'H',venue:'Guadalajara',time:'07.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Selandia Baru',team2:'Belgia',group:'G',venue:'Vancouver',time:'10.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Mesir',team2:'Iran',group:'G',venue:'Seattle',time:'10.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Aljazair',team2:'Austria',group:'J',venue:'Miami',time:'00.00 WIB',stage:'group'},
+  {date:'Jumat, 27 Jun',team1:'Yordania',team2:'Argentina',group:'J',venue:'Kansas City',time:'00.00 WIB',stage:'group'},
+  // June 28
+  {date:'Sabtu, 28 Jun',team1:'Uzbekistan',team2:'Portugal',group:'K',venue:'Dallas',time:'02.00 WIB',stage:'group'},
+  {date:'Sabtu, 28 Jun',team1:'Kongo DR',team2:'Kolombia',group:'K',venue:'Atlanta',time:'02.00 WIB',stage:'group'},
+  {date:'Sabtu, 28 Jun',team1:'Panama',team2:'Ghana',group:'L',venue:'Los Angeles',time:'05.00 WIB',stage:'group'},
+  {date:'Sabtu, 28 Jun',team1:'Kroasia',team2:'Inggris',group:'L',venue:'New Jersey',time:'05.00 WIB',stage:'group'},
+
+  // ── BABAK 32 BESAR ──
+  {date:'Rabu, 1 Jul',team1:'Juara Grup A',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Kamis, 2 Jul',team1:'Juara Grup B',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Jumat, 3 Jul',team1:'Juara Grup C',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Sabtu, 4 Jul',team1:'Juara Grup D',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Sabtu, 4 Jul',team1:'Juara Grup E',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Minggu, 5 Jul',team1:'Juara Grup F',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Senin, 6 Jul',team1:'Juara Grup G',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Selasa, 7 Jul',team1:'Juara Grup H',team2:'Runner-up / 3rd Terbaik',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+
+  // ── PEREMPAT FINAL ──
+  {date:'Rabu, 8 Jul',team1:'Pemenang R32 #1',team2:'Pemenang R32 #2',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Kamis, 9 Jul',team1:'Pemenang R32 #3',team2:'Pemenang R32 #4',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Jumat, 10 Jul',team1:'Pemenang R32 #5',team2:'Pemenang R32 #6',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+  {date:'Sabtu, 11 Jul',team1:'Pemenang R32 #7',team2:'Pemenang R32 #8',group:'',venue:'Berbagai Kota',time:'TBA',stage:'knockout'},
+
+  // ── SEMIFINAL ──
+  {date:'Rabu, 15 Jul',team1:'Pemenang QF #1',team2:'Pemenang QF #2',group:'',venue:'Dallas / New Jersey',time:'TBA',stage:'knockout'},
+  {date:'Kamis, 16 Jul',team1:'Pemenang QF #3',team2:'Pemenang QF #4',group:'',venue:'Dallas / New Jersey',time:'TBA',stage:'knockout'},
+
+  // ── FINAL ──
+  {date:'Senin, 19 Jul',team1:'Pemenang SF #1',team2:'Pemenang SF #2',group:'',venue:'MetLife Stadium, New Jersey',time:'TBA',stage:'final'},
+];
+
+let currentFilter = 'all';
+
+function getGroupColor(g) { return GROUP_COLORS[g] || '#888'; }
+
+function renderGroups() {
+  const grid = document.getElementById('groupsGrid');
+  grid.innerHTML = Object.entries(GROUPS).map(([letter, data]) => {
+    const color = getGroupColor(letter);
+    return `<div class="group-card" data-group="${letter}">
+      <div class="group-header" style="background: linear-gradient(135deg, ${color}22, ${color}11); border-bottom: 1px solid ${color}33;">
+        <div class="group-letter" style="color:${color}">Grup ${letter}</div>
+      </div>
+      <div class="group-teams">
+        ${data.teams.map(t => `<div class="group-team"><span class="team-flag">${t.flag}</span>${t.name}</div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function getStageLabel(stage) {
+  if (stage === 'group') return null;
+  if (stage === 'final') return '🏆 FINAL';
+  return '⚡ BABAK GUGUR';
+}
+
+function renderFixtures(matches) {
+  const section = document.getElementById('fixturesSection');
+  if (matches.length === 0) {
+    section.innerHTML = '';
+    document.getElementById('noResult').style.display = 'block';
+    return;
+  }
+  document.getElementById('noResult').style.display = 'none';
+
+  // Group by stage, then by date
+  const groupStage = matches.filter(m => m.stage === 'group');
+  const koStage = matches.filter(m => m.stage === 'knockout' || m.stage === 'final');
+
+  let html = '';
+
+  if (groupStage.length > 0) {
+    html += `<div class="stage-section">
+      <div class="stage-label">⚽ Fase Grup — 12 Jun s/d 28 Jun</div>`;
+    const byDate = {};
+    groupStage.forEach(m => { (byDate[m.date] = byDate[m.date]||[]).push(m); });
+    Object.entries(byDate).forEach(([date, ms]) => {
+      html += `<div class="date-group">
+        <div class="date-header"><span class="date-dot"></span>${date}</div>
+        ${ms.map(m => matchCard(m)).join('')}
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  if (koStage.length > 0) {
+    const rounds = [
+      { label:'🥊 Babak 32 Besar — 1 Jul s/d 7 Jul', items: koStage.filter(m => m.team1.includes('Juara') || m.team1.includes('Runner')) },
+      { label:'🏅 Perempat Final — 8 Jul s/d 11 Jul', items: koStage.filter(m => m.team1.includes('R32')) },
+      { label:'🔥 Semifinal — 15 & 16 Jul', items: koStage.filter(m => m.team1.includes('QF')) },
+      { label:'🏆 FINAL — 19 Juli 2026', items: koStage.filter(m => m.stage === 'final') },
+    ];
+
+    rounds.forEach(r => {
+      if (!r.items.length) return;
+      const isFinal = r.label.includes('FINAL');
+      html += `<div class="stage-section">
+        <div class="stage-label ${isFinal ? 'final-label' : 'knockout'}">${r.label}</div>`;
+      const byDate = {};
+      r.items.forEach(m => { (byDate[m.date] = byDate[m.date]||[]).push(m); });
+      Object.entries(byDate).forEach(([date, ms]) => {
+        html += `<div class="date-group">
+          <div class="date-header"><span class="date-dot"></span>${date}</div>
+          ${ms.map(m => knockoutCard(m)).join('')}
+        </div>`;
+      });
+      html += `</div>`;
+    });
+  }
+
+  section.innerHTML = html;
+}
+
+function matchCard(m) {
+  const f1 = FLAG[m.team1] || '🏳️';
+  const f2 = FLAG[m.team2] || '🏳️';
+  const color = getGroupColor(m.group);
+  return `<div class="match-card" style="border-left: 3px solid ${color}">
+    <div class="team-side">
+      <span class="team-emoji">${f1}</span>
+      <div><div class="team-name">${m.team1}</div></div>
+    </div>
+    <div class="match-center">
+      <span class="match-vs">VS</span>
+      <div class="match-time">${m.time}</div>
+      <div>
+        <span class="match-group-badge" style="background:${color}">${m.group ? 'GRUP '+m.group : ''}</span>
+      </div>
+      <span class="match-meta">📍 ${m.venue}</span>
+    </div>
+    <div class="team-side right">
+      <span class="team-emoji">${f2}</span>
+      <div><div class="team-name">${m.team2}</div></div>
+    </div>
+  </div>`;
+}
+
+function knockoutCard(m) {
+  const isFinal = m.stage === 'final';
+  const borderColor = isFinal ? 'var(--gold)' : 'var(--red)';
+  return `<div class="match-card" style="border-left: 3px solid ${borderColor}; ${isFinal ? 'background: linear-gradient(135deg, #1a1500 0%, var(--card) 100%);' : ''}">
+    <div class="team-side">
+      <span class="team-emoji" style="font-size:16px">⚽</span>
+      <div class="team-name" style="color:var(--muted); font-style:italic; font-size:13px">${m.team1}</div>
+    </div>
+    <div class="match-center">
+      <span class="match-vs">VS</span>
+      <div class="match-time" style="color:${isFinal ? 'var(--gold2)' : 'var(--text)'}">
+        ${m.time}
+      </div>
+      <span class="match-meta">📍 ${m.venue}</span>
+    </div>
+    <div class="team-side right">
+      <span class="team-emoji" style="font-size:16px">⚽</span>
+      <div class="team-name" style="color:var(--muted); font-style:italic; font-size:13px">${m.team2}</div>
+    </div>
+  </div>`;
+}
+
+function filterMatches() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let results = FIXTURES;
+
+  if (currentFilter === 'group') results = results.filter(m => m.stage === 'group');
+  else if (currentFilter === 'knockout') results = results.filter(m => m.stage !== 'group');
+
+  if (q) {
+    results = results.filter(m =>
+      m.team1.toLowerCase().includes(q) || m.team2.toLowerCase().includes(q) ||
+      m.venue.toLowerCase().includes(q) || (m.group && m.group.toLowerCase().includes(q))
+    );
+    // Show/hide groups section based on search
+    const hasGroupMatch = Object.entries(GROUPS).some(([, d]) =>
+      d.teams.some(t => t.name.toLowerCase().includes(q))
+    );
+    document.getElementById('groupsSection').style.display = hasGroupMatch || !q ? '' : 'none';
+  } else {
+    document.getElementById('groupsSection').style.display = '';
+  }
+
+  const count = results.filter(m => m.stage === 'group').length +
+    results.filter(m => m.stage !== 'group').length;
+  const countEl = document.getElementById('resultCount');
+  if (q) {
+    countEl.innerHTML = `Ditemukan <span>${count}</span> pertandingan`;
+  } else {
+    countEl.innerHTML = `Total <span>${FIXTURES.length}</span> pertandingan`;
+  }
+
+  renderFixtures(results);
+}
+
+function setFilter(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterMatches();
+}
+
+// Init
+renderGroups();
+filterMatches();
+document.getElementById('resultCount').innerHTML = `Total <span>${FIXTURES.length}</span> pertandingan`;
+
+// Animate cards on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+</script>
+</body>
+</html>
